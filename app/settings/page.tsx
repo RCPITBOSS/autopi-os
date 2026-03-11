@@ -37,7 +37,7 @@ export default function SettingsPage() {
       .then((d: Record<string, boolean>) => {
         setServices([
           { name: "n8n",          status: d["n8n"],          url: process.env.N8N_URL ?? "http://localhost:5678" },
-          { name: "hailo-ollama", status: d["hailo-ollama"], url: "http://127.0.0.1:8000" },
+          { name: "hailo-ollama", status: d["hailo-ollama"], url: process.env.HAILO_URL ?? "http://127.0.0.1:8000" },
           { name: "adapter",      status: d["adapter"],      url: process.env.LLM_ADAPTER_URL ?? "http://127.0.0.1:11435" },
         ]);
       })
