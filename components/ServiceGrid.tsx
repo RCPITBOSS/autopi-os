@@ -4,24 +4,36 @@ import { useEffect, useState } from "react";
 type Status = "online" | "offline" | "checking";
 interface Svc { name: string; label: string; port: number; status: Status; accent: string; detail: string; }
 
-const INITIAL: Svc[] = [
-  { name: "n8n",          label: "N8N",          port: 5678,  status: "checking", accent: "var(--cyan)",    detail: "workflow engine" },
-  { name: "hailo-ollama", label: "HAILO-OLLAMA",  port: 8000,  status: "checking", accent: "var(--purple2)", detail: "npu inference" },
-  { name: "adapter",      label: "LLM ADAPTER",   port: 11435, status: "checking", accent: "var(--orange)",  detail: "openai bridge" },
-  { name: "dashboard",    label: "DASHBOARD",     port: 3000,  status: "online",   accent: "var(--green)",   detail: "this interface" },
-];
+const ACCENT_MAP: Record<string, string> = {
+  cyan:    "var(--cyan)",
+  purple2: "var(--purple2)",
+  orange:  "var(--orange)",
+  green:   "var(--green)",
+  pink:    "var(--pink)",
+};
 const SC: Record<Status, string> = { online: "var(--green)", offline: "var(--pink)", checking: "var(--orange)" };
 
+const DASHBOARD: Svc = { name: "dashboard", label: "DASHBOARD", port: 3000,
+  status: "online", accent: "var(--green)", detail: "this interface" };
+
 export default function ServiceGrid() {
-  const [svcs, setSvcs] = useState<Svc[]>(INITIAL);
+  const [svcs, setSvcs] = useState<Svc[]>([DASHBOARD]);
+
   useEffect(() => {
-    fetch("/api/services")
-      .then(r => r.json())
-      .then((d: Record<string, boolean>) => setSvcs(prev => prev.map(s => ({
-        ...s,
-        status: s.name === "dashboard" ? "online" : d[s.name] === true ? "online" : d[s.name] === false ? "offline" : "checking",
-      }))))
-      .catch(() => {});
+    Promise.all([
+      fetch("/api/config").then(r => r.json()),
+      fetch("/api/services").then(r => r.json()),
+    ]).then(([cfg, status]: [{ services: { name: string; label: string; port: number; detail: string; accent: string }[] }, Record<string, boolean>]) => {
+      const configured: Svc[] = (cfg.services || []).map(s => ({
+        name:   s.name,
+        label:  s.label,
+        port:   s.port,
+        detail: s.detail,
+        accent: ACCENT_MAP[s.accent] || "var(--cyan)",
+        status: status[s.name] === true ? "online" : status[s.name] === false ? "offline" : "checking",
+      }));
+      setSvcs([...configured, DASHBOARD]);
+    }).catch(() => {});
   }, []);
 
   return (
