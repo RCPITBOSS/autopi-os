@@ -201,7 +201,7 @@ function WorkflowRow({
         {/* EDIT + DELETE row */}
         <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
           <a
-            href={`http://100.97.101.72:5678/workflow/${wf.id}`}
+            href={`${process.env.N8N_URL ?? "http://localhost:5678"}/workflow/${wf.id}`}
             target="_blank"
             rel="noreferrer"
             style={{
@@ -306,7 +306,7 @@ export default function WorkflowsPage() {
           {/* n8n editor link */}
           <span style={{ ...MONO, fontSize: "10px", color: "var(--muted)" }}>OR</span>
           <a
-            href="http://100.97.101.72:5678"
+            href={process.env.N8N_URL ?? "http://localhost:5678"}
             target="_blank"
             rel="noreferrer"
             style={{

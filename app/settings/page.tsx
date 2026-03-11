@@ -36,7 +36,7 @@ export default function SettingsPage() {
       .then(r => r.json())
       .then((d: Record<string, boolean>) => {
         setServices([
-          { name: "n8n",          status: d["n8n"],          url: "http://100.97.101.72:5678" },
+          { name: "n8n",          status: d["n8n"],          url: process.env.N8N_URL ?? "http://localhost:5678" },
           { name: "hailo-ollama", status: d["hailo-ollama"], url: "http://127.0.0.1:8000" },
           { name: "adapter",      status: d["adapter"],      url: "http://127.0.0.1:11435" },
         ]);
@@ -62,14 +62,14 @@ export default function SettingsPage() {
     { label: "TELEGRAM_BOT_TOKEN", value: "8584139072:AAHU••••••••" },
     { label: "TELEGRAM_CHAT_ID",   value: "8527406597" },
     { label: "N8N_API_KEY",        value: "eyJhbGci••••••••" },
-    { label: "N8N_URL",            value: "http://100.97.101.72:5678" },
+    { label: "N8N_URL",            value: process.env.N8N_URL ?? "(not set)" },
     { label: "LLM_MODEL",          value: "qwen2.5-instruct:1.5b" },
     { label: "LLM_ADAPTER_URL",    value: "http://127.0.0.1:11435" },
   ];
 
   const INFRA = [
     { label: "HOSTNAME",      value: "builtbyclaude.local" },
-    { label: "TAILSCALE IP",  value: "100.97.101.72" },
+    
     { label: "HARDWARE",      value: "Raspberry Pi 5 (8GB) + Hailo-10H NPU" },
     { label: "DASHBOARD",     value: "Next.js 16 · port 3000" },
     { label: "N8N",           value: "v2.10.4 · Docker · port 5678" },

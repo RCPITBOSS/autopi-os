@@ -1,14 +1,16 @@
 import { NextResponse } from "next/server";
 
+const N8N = process.env.N8N_URL ?? "http://localhost:5678";
+
 export async function GET() {
   try {
     const [execsRes, wfsRes] = await Promise.all([
-      fetch("http://100.97.101.72:5678/api/v1/executions?limit=20", {
+      fetch(`${N8N}/api/v1/executions?limit=20`, {
         headers: { "X-N8N-API-KEY": process.env.N8N_API_KEY || "" },
         signal: AbortSignal.timeout(3000),
         cache: "no-store",
       }),
-      fetch("http://100.97.101.72:5678/api/v1/workflows", {
+      fetch(`${N8N}/api/v1/workflows`, {
         headers: { "X-N8N-API-KEY": process.env.N8N_API_KEY || "" },
         signal: AbortSignal.timeout(3000),
         cache: "no-store",

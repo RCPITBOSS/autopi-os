@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 
+const N8N = process.env.N8N_URL ?? "http://localhost:5678";
+
 const SECTION = {
   fontFamily: "var(--font-share-tech)", fontSize: "12px",
   letterSpacing: "2px", color: "var(--purple2)",
@@ -27,7 +29,7 @@ interface RawExec {
 async function getExecution(id: string): Promise<RawExec | null> {
   try {
     const r = await fetch(
-      `http://100.97.101.72:5678/api/v1/executions/${id}?includeData=true`,
+      `${N8N}/api/v1/executions/${id}?includeData=true`,
       {
         headers: { "X-N8N-API-KEY": process.env.N8N_API_KEY || "" },
         signal: AbortSignal.timeout(4000),

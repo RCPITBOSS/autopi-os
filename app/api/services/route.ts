@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+const N8N = process.env.N8N_URL ?? "http://localhost:5678";
+
 async function up(url: string) {
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(2000) });
@@ -9,7 +11,7 @@ async function up(url: string) {
 
 export async function GET() {
   const [n8n, hailo, adapter] = await Promise.all([
-    up("http://100.97.101.72:5678/healthz"),
+    up(`${N8N}/healthz`),
     up("http://127.0.0.1:8000/"),
     up("http://127.0.0.1:11435/"),
   ]);

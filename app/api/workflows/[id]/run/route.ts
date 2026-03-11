@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const N8N = "http://100.97.101.72:5678";
+const N8N = process.env.N8N_URL ?? "http://localhost:5678";
 
 export async function POST(
   _req: NextRequest,

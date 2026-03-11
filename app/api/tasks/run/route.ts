@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+const N8N = process.env.N8N_URL ?? "http://localhost:5678";
+
 export async function POST(req: Request) {
   const { taskId, inputs } = await req.json();
 
@@ -72,13 +74,13 @@ export async function POST(req: Request) {
     if (!wfId) return NextResponse.json({ error: "workflowId is required" });
     try {
       // Fetch workflow data then run it
-      const wfR = await fetch(`http://100.97.101.72:5678/rest/workflows/${wfId}`, {
+      const wfR = await fetch(`${N8N}/rest/workflows/${wfId}`, {
         headers: { "X-N8N-API-KEY": process.env.N8N_API_KEY || "" },
         signal: AbortSignal.timeout(5000),
       });
       if (!wfR.ok) return NextResponse.json({ error: `workflow ${wfId} not found` });
       const wf = (await wfR.json()).data;
-      const runR = await fetch(`http://100.97.101.72:5678/rest/workflows/${wfId}/run`, {
+      const runR = await fetch(`${N8N}/rest/workflows/${wfId}/run`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

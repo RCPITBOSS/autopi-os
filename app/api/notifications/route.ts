@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+const N8N = process.env.N8N_URL ?? "http://localhost:5678";
+
 export interface Notification {
   id:     string;
   type:   "workflow" | "telegram" | "system";
@@ -12,7 +14,7 @@ export interface Notification {
 
 async function fetchWorkflowNames(): Promise<Map<string, string>> {
   try {
-    const r = await fetch("http://100.97.101.72:5678/api/v1/workflows", {
+    const r = await fetch(`${N8N}/api/v1/workflows`, {
       headers: { "X-N8N-API-KEY": process.env.N8N_API_KEY || "" },
       signal: AbortSignal.timeout(3000),
       cache: "no-store",
@@ -25,7 +27,7 @@ async function fetchWorkflowNames(): Promise<Map<string, string>> {
 
 async function fetchWorkflowNotifications(names: Map<string, string>): Promise<Notification[]> {
   try {
-    const r = await fetch("http://100.97.101.72:5678/api/v1/executions?limit=30", {
+    const r = await fetch(`${N8N}/api/v1/executions?limit=30`, {
       headers: { "X-N8N-API-KEY": process.env.N8N_API_KEY || "" },
       signal: AbortSignal.timeout(3000),
       cache: "no-store",
