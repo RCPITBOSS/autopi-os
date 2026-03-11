@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 
+const LLM_ADAPTER = process.env.LLM_ADAPTER_URL ?? "http://127.0.0.1:11435";
+
 export async function POST(_req: Request, { params }: { params: Promise<{ action: string }> }) {
   const { action } = await params;
 
   if (action === "ping") {
     const t = Date.now();
     try {
-      await fetch("http://127.0.0.1:11435/", { signal: AbortSignal.timeout(3000) });
+      await fetch(`${LLM_ADAPTER}/`, { signal: AbortSignal.timeout(3000) });
       return NextResponse.json({ result: `pong — ${Date.now() - t}ms` });
     } catch {
       return NextResponse.json({ result: "no response" });
@@ -29,7 +31,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ action
   if (action === "llm-test") {
     const t = Date.now();
     try {
-      const r = await fetch("http://127.0.0.1:11435/v1/chat/completions", {
+      const r = await fetch(`${LLM_ADAPTER}/v1/chat/completions`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

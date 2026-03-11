@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-const N8N = process.env.N8N_URL ?? "http://localhost:5678";
+const N8N         = process.env.N8N_URL         ?? "http://localhost:5678";
+const LLM_ADAPTER = process.env.LLM_ADAPTER_URL ?? "http://127.0.0.1:11435";
 
 export async function POST(req: Request) {
   const { taskId, inputs } = await req.json();
@@ -10,7 +11,7 @@ export async function POST(req: Request) {
     const prompt = String(inputs?.prompt || "").trim();
     if (!prompt) return NextResponse.json({ error: "prompt is required" });
     try {
-      const r = await fetch("http://127.0.0.1:11435/v1/chat/completions", {
+      const r = await fetch(`${LLM_ADAPTER}/v1/chat/completions`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

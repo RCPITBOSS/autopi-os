@@ -38,7 +38,7 @@ export default function SettingsPage() {
         setServices([
           { name: "n8n",          status: d["n8n"],          url: process.env.N8N_URL ?? "http://localhost:5678" },
           { name: "hailo-ollama", status: d["hailo-ollama"], url: "http://127.0.0.1:8000" },
-          { name: "adapter",      status: d["adapter"],      url: "http://127.0.0.1:11435" },
+          { name: "adapter",      status: d["adapter"],      url: process.env.LLM_ADAPTER_URL ?? "http://127.0.0.1:11435" },
         ]);
       })
       .catch(() => {});
@@ -64,7 +64,7 @@ export default function SettingsPage() {
     { label: "N8N_API_KEY",        value: "eyJhbGci••••••••" },
     { label: "N8N_URL",            value: process.env.N8N_URL ?? "(not set)" },
     { label: "LLM_MODEL",          value: "qwen2.5-instruct:1.5b" },
-    { label: "LLM_ADAPTER_URL",    value: "http://127.0.0.1:11435" },
+    { label: "LLM_ADAPTER_URL",    value: process.env.LLM_ADAPTER_URL ?? "(not set)" },
   ];
 
   const INFRA = [

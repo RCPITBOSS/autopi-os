@@ -1,5 +1,8 @@
 import { NextRequest } from "next/server";
 
+const LLM_ADAPTER = process.env.LLM_ADAPTER_URL ?? "http://127.0.0.1:11435";
+const BASE_URL    = process.env.NEXT_PUBLIC_BASE_URL  ?? "http://127.0.0.1:3000";
+
 export async function POST(request: NextRequest) {
   const { taskId, inputs } = await request.json();
 
@@ -7,7 +10,7 @@ export async function POST(request: NextRequest) {
     const prompt = inputs?.prompt || "";
     const maxTok = parseInt(inputs?.max_tokens) || 256;
 
-    const upstream = await fetch("http://127.0.0.1:11435/v1/chat/completions", {
+    const upstream = await fetch(`${LLM_ADAPTER}/v1/chat/completions`, {
       method:  "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -61,7 +64,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Non-streaming tasks — proxy to /api/tasks/run
-  const r = await fetch("http://127.0.0.1:3000/api/tasks/run", {
+  const r = await fetch(`${BASE_URL}/api/tasks/run`, {
     method:  "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ taskId, inputs }),
