@@ -54,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               fontFamily: "var(--font-share-tech)", fontSize: "12px",
               letterSpacing: "2px", color: "var(--purple2)", opacity: 0.55,
             }}>
-              // brian + claude
+              // {process.env.DASHBOARD_SUBTITLE || "your-pi.local"}
             </span>
           </div>
 
