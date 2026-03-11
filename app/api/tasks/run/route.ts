@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import config from "@/lib/config";
 
 const N8N         = process.env.N8N_URL         ?? "http://localhost:5678";
 const LLM_ADAPTER = process.env.LLM_ADAPTER_URL ?? "http://127.0.0.1:11435";
@@ -60,9 +61,10 @@ export async function POST(req: Request) {
         `TEMP:    ${sysR.temp ?? "?"}°C`,
         `UPTIME:  ${sysR.uptime ?? "?"}`,
         "",
-        `n8n:           ${svcR["n8n"]          ? "ONLINE" : "OFFLINE"}`,
-        `hailo-ollama:  ${svcR["hailo-ollama"] ? "ONLINE" : "OFFLINE"}`,
-        `adapter:       ${svcR["adapter"]       ? "ONLINE" : "OFFLINE"}`,
+        ...config.services.map(s =>
+          `${(s.label + ":").padEnd(15)} ${svcR[s.name] ? "ONLINE" : "OFFLINE"}`
+        ),
+        `${"DASHBOARD:".padEnd(15)} ONLINE`,
       ];
       return NextResponse.json({ output: lines.join("\n") });
     } catch (e) {
