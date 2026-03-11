@@ -60,7 +60,7 @@ export default function SettingsPage() {
 
   const ENV_INFO = [
     { label: "TELEGRAM_BOT_TOKEN", value: "8584139072:AAHU••••••••" },
-    { label: "TELEGRAM_CHAT_ID",   value: "8527406597" },
+    { label: "TELEGRAM_CHAT_ID",   value: process.env.TELEGRAM_CHAT_ID ?? "(not set)" },
     { label: "N8N_API_KEY",        value: "eyJhbGci••••••••" },
     { label: "N8N_URL",            value: process.env.N8N_URL ?? "(not set)" },
     { label: "LLM_MODEL",          value: process.env.LLM_MODEL ?? "(not set)" },
@@ -68,7 +68,7 @@ export default function SettingsPage() {
   ];
 
   const INFRA = [
-    { label: "HOSTNAME",      value: "builtbyclaude.local" },
+    { label: "HOSTNAME",      value: process.env.HOSTNAME ?? "your-pi.local" },
     
     { label: "HARDWARE",      value: "Raspberry Pi 5 (8GB) + Hailo-10H NPU" },
     { label: "DASHBOARD",     value: "Next.js 16 · port 3000" },
