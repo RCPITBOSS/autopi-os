@@ -14,7 +14,7 @@ const TASKS: TaskDef[] = [
   {
     id:          "llm-prompt",
     label:       "RUN LLM PROMPT",
-    description: "Send a prompt to qwen2.5-instruct:1.5b on the Hailo NPU. Response streams token by token.",
+    description: "Send a prompt to your local LLM. Response streams token by token.",
     accent:      "var(--cyan)",
     streaming:   true,
     inputs: [

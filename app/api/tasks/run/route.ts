@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 const N8N         = process.env.N8N_URL         ?? "http://localhost:5678";
 const LLM_ADAPTER = process.env.LLM_ADAPTER_URL ?? "http://127.0.0.1:11435";
+const LLM_MODEL   = process.env.LLM_MODEL       ?? "llama3.2:3b";
 
 export async function POST(req: Request) {
   const { taskId, inputs } = await req.json();
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: "qwen2.5-instruct:1.5b",
+          model: LLM_MODEL,
           messages: [{ role: "user", content: prompt }],
           max_tokens: parseInt(inputs?.max_tokens) || 256,
         }),

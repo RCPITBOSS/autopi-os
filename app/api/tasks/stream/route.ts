@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 
 const LLM_ADAPTER = process.env.LLM_ADAPTER_URL ?? "http://127.0.0.1:11435";
+const LLM_MODEL   = process.env.LLM_MODEL       ?? "llama3.2:3b";
 const BASE_URL    = process.env.NEXT_PUBLIC_BASE_URL  ?? "http://127.0.0.1:3000";
 
 export async function POST(request: NextRequest) {
@@ -14,7 +15,7 @@ export async function POST(request: NextRequest) {
       method:  "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model:      "qwen2.5-instruct:1.5b",
+        model:      LLM_MODEL,
         messages:   [{ role: "user", content: prompt }],
         stream:     true,
         max_tokens: maxTok,

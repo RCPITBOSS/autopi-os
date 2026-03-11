@@ -63,7 +63,7 @@ export default function SettingsPage() {
     { label: "TELEGRAM_CHAT_ID",   value: "8527406597" },
     { label: "N8N_API_KEY",        value: "eyJhbGci••••••••" },
     { label: "N8N_URL",            value: process.env.N8N_URL ?? "(not set)" },
-    { label: "LLM_MODEL",          value: "qwen2.5-instruct:1.5b" },
+    { label: "LLM_MODEL",          value: process.env.LLM_MODEL ?? "(not set)" },
     { label: "LLM_ADAPTER_URL",    value: process.env.LLM_ADAPTER_URL ?? "(not set)" },
   ];
 
