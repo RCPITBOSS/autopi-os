@@ -4,7 +4,7 @@ import { useState } from "react";
 const ACTIONS = [
   { id: "ping",     label: "PING TEST",     desc: "Connectivity check",         accent: "var(--cyan)" },
   { id: "tg-test",  label: "TELEGRAM TEST", desc: "Send a test message",        accent: "var(--purple2)" },
-  { id: "llm-test", label: "LLM PING",      desc: "Query hailo-ollama",         accent: "var(--orange)" },
+  { id: "llm-test", label: "LLM PING",      desc: "Ping the LLM adapter",         accent: "var(--orange)" },
 ];
 
 export default function QuickActions() {
